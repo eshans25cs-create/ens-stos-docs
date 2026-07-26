@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.title }} — ENS STOS Interactive Documentation</title>
+    <!-- Bootstrap 5 CSS & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --border-cyan: rgba(0, 242, 254, 0.3);
+            --neon-cyan: #00f2fe;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            padding-bottom: 50px;
+        }
+
+        .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-cyan);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-img-container {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+            overflow: hidden;
+            margin: 0 auto 15px auto;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-role {
+            background: rgba(0, 242, 254, 0.15);
+            color: var(--neon-cyan);
+            border: 1px solid var(--border-cyan);
+            font-size: 11px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .badge-page {
+            background: rgba(2, 132, 199, 0.2);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .btn-linkedin {
+            background: #0a66c2;
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(10, 102, 194, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-linkedin:hover {
+            background: #004182;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #060913;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .workflow-box {
+            background: rgba(8, 14, 28, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 12px;
+            color: #38bdf8;
+            word-break: break-word;
+        }
+
+        .faq-q {
+            color: var(--neon-cyan);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 12.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAV BAR -->
+    <nav class="navbar sticky-top" style="background: rgba(6, 9, 19, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-cyan);">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a href="/" class="navbar-brand d-flex align-items-center gap-2 m-0">
+                <span class="font-space fw-bold text-white" style="font-size: 15px; letter-spacing: 0.5px;"><i class="fas fa-bus-alt text-info me-1"></i> ENS STOS</span>
+            </a>
+            <span class="badge-page">DOCUMENTATION QR SCANNER</span>
+        </div>
+    </nav>
+
+    <div class="container py-4" style="max-width: 600px;">
+
+        {% if not is_master %}
+
+        <!-- MEMBER PROFILE CARD -->
+        <div class="glass-card text-center position-relative">
+            <div class="position-absolute top-0 end-0 m-3">
+                <span class="badge-page">Page {{ data.page_num }} of 6</span>
+            </div>
+
+            <!-- PROFILE HEADSHOT FACE PHOTO (ONLY ON MOBILE SCAN VIEW) -->
+            <div class="profile-img-container">
+                <img src="{{ data.photo }}" alt="{{ data.name }}" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name={{ data.name|urlencode }}&background=0f172a&color=00f2fe&size=200';">
+            </div>
+
+            <h4 class="font-space fw-bold text-white mb-1">{{ data.name }}</h4>
+            <div class="badge-role mb-2">{{ data.role }}</div>
+
+            <p class="text-white-50 font-monospace mb-2" style="font-size: 12px;">
+                USN: <strong class="text-info">{{ data.usn }}</strong> &nbsp;|&nbsp; {{ data.dept }}
+            </p>
+
+            <!-- ACTION BUTTONS: LINKEDIN & EMAIL -->
+            <div class="d-flex align-items-center justify-content-center gap-2 mt-3 flex-wrap">
+                {% if data.linkedin %}
+                <a href="{{ data.linkedin }}" target="_blank" class="btn-linkedin">
+                    <i class="fab fa-linkedin"></i> View LinkedIn Profile
+                </a>
+                {% endif %}
+                <a href="mailto:{{ data.email }}" class="btn btn-outline-light rounded-pill btn-sm px-3" style="font-size: 12px;">
+                    <i class="fas fa-envelope me-1"></i> Email Member
+                </a>
+            </div>
+        </div>
+
+        <!-- CURRICULUM VITAE & CAREER OBJECTIVE -->
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-id-card me-2"></i>Curriculum Vitae & Career Objective</div>
+            <p class="text-white-50 mb-3" style="font-size: 13px; line-height: 1.5; font-style: italic;">
+                "{{ data.objective }}"
+            </p>
+            <h6 class="fw-bold text-white font-space mb-2" style="font-size: 12px; text-transform: uppercase;">Key Responsibilities:</h6>
+            <ul class="text-white-50 ps-3 m-0" style="font-size: 12.5px;">
+                {% for r in data.responsibilities %}
+                <li class="mb-1">{{ r }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- 1. PAGE SUMMARY -->
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-file-alt me-2"></i>1. Module Summary</div>
+            <p class="text-white-50 m-0" style="font-size: 13px; line-height: 1.6;">
+                {{ data.summary }}
+            </p>
+        </div>
+
+        <!-- 2. TECHNICAL EXPLANATION FOR ENGINEERS -->
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-code me-2"></i>2. Technical Explanation (For Engineers)</div>
+            <p class="text-white-50 m-0" style="font-size: 12.5px; line-height: 1.6;">
+                {{ data.tech_explanation }}
+            </p>
+        </div>
+
+        <!-- 3. COMMON PERSON EXPLANATION -->
+        <div class="glass-card" style="border-color: rgba(16, 185, 129, 0.4);">
+            <div class="section-title text-success"><i class="fas fa-user-check me-2"></i>3. Simple Explanation (Common Person)</div>
+            <div class="p-3 rounded-3" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                <p class="text-white m-0" style="font-size: 13px; line-height: 1.6;">
+                    💡 {{ data.simple_explanation }}
+                </p>
+            </div>
+        </div>
+
+        <!-- 4. WORKFLOW DIAGRAM & EXAMPLE -->
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-project-diagram me-2"></i>4. Workflow & Real-Life Example</div>
+            <div class="workflow-box mb-3">
+                <i class="fas fa-sitemap me-1"></i> {{ data.workflow }}
+            </div>
+            <p class="text-white-50 m-0" style="font-size: 12.5px; line-height: 1.5;">
+                <strong class="text-info">Real-Life Example:</strong> {{ data.example }}
+            </p>
+        </div>
+
+        <!-- 5. BENEFITS & FAQ -->
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-star me-2"></i>5. Key Benefits & Frequently Asked Questions</div>
+            
+            <h6 class="fw-bold text-white font-space mb-2" style="font-size: 12px;">BENEFITS:</h6>
+            <div class="d-flex flex-column gap-1.5 mb-3">
+                {% for b in data.benefits %}
+                <div class="d-flex align-items-center gap-2 text-white-50" style="font-size: 12.5px;">
+                    <i class="fas fa-check-circle text-info" style="font-size: 11px;"></i> {{ b }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <h6 class="fw-bold text-white font-space mb-2" style="font-size: 12px;">FREQUENTLY ASKED QUESTIONS:</h6>
+            {% for f in data.faq %}
+            <div class="mb-2 pb-2 border-bottom border-secondary border-opacity-10">
+                <div class="faq-q">Q: {{ f.q }}</div>
+                <div class="faq-a">A: {{ f.a }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+
+        <!-- MASTER PROJECT DETAILS VIEW -->
+        <div class="glass-card text-center">
+            <h3 class="font-space fw-bold text-white mb-2">ENS Smart Transportation Operating System</h3>
+            <p class="text-info font-monospace" style="font-size: 12px;">Sai Vidya Institute of Technology (SVIT) | Academic Year 2025–2026</p>
+            <p class="text-white-50 mb-0" style="font-size: 12.5px;">
+                Comprehensive Master System Documentation & Architectural Specification.
+            </p>
+        </div>
+
+        <!-- TEAM ROSTER WITH PHOTOS & LINKEDIN -->
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-users me-2"></i>Project Development Team Roster</div>
+            <div class="row g-3">
+                {% for p_id, member in all_data.items() %}
+                <div class="col-12">
+                    <div class="p-3 rounded-3 d-flex align-items-center gap-3" style="background: rgba(8, 14, 28, 0.8); border: 1px solid var(--border-cyan);">
+                        <img src="{{ member.photo }}" alt="{{ member.name }}" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-cyan);" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name={{ member.name|urlencode }}&background=0f172a&color=00f2fe';">
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold text-white font-space m-0" style="font-size: 13px;">{{ member.name }}</h6>
+                            <span class="text-info font-monospace" style="font-size: 11px;">USN: {{ member.usn }}</span>
+                            <div class="text-white-50" style="font-size: 11px;">{{ member.role }}</div>
+                        </div>
+                        {% if member.linkedin %}
+                        <a href="{{ member.linkedin }}" target="_blank" class="btn btn-primary btn-sm rounded-circle" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% endif %}
+
+        <!-- PRINTABLE PDF DOWNLOAD ACTION BANNER -->
+        <div class="text-center my-4">
+            <a href="/download-pdf" class="btn-pdf">
+                <i class="fas fa-file-pdf fa-lg"></i> Download Printable A4 PDF Document
+            </a>
+            <p class="text-white-50 font-monospace mt-2" style="font-size: 10.5px;">
+                Official Institutional Documentation for Project Evaluation & Viva-Voce.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>
